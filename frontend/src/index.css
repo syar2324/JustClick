@@ -1,0 +1,72 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * { box-sizing: border-box; }
+  body {
+    @apply bg-gray-950 text-gray-100 font-sans;
+    margin: 0;
+  }
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { @apply bg-gray-900; }
+  ::-webkit-scrollbar-thumb { @apply bg-gray-700 rounded-full; }
+  ::-webkit-scrollbar-thumb:hover { @apply bg-gray-600; }
+}
+
+@layer utilities {
+  .glass {
+    backdrop-filter: blur(12px);
+    @apply bg-white/5 border border-white/10;
+  }
+  .glow { box-shadow: 0 0 20px rgba(99, 102, 241, 0.3); }
+}
+
+/* ── Light mode theme ─────────────────────────────────────────────────────── */
+html.light {
+  color-scheme: light;
+}
+html.light body {
+  background-color: #f8fafc;
+  color: #0f172a;
+}
+
+/* ── Backgrounds ── */
+html.light .bg-gray-950 { background-color: #f8fafc; }
+html.light .bg-gray-900 { background-color: #ffffff; }
+html.light .bg-gray-800 { background-color: #f1f5f9; }
+html.light .bg-gray-700 { background-color: #e2e8f0; }
+
+/* Opacity variants (most common ones used across the app) */
+html.light .bg-gray-900\/80 { background-color: rgba(255,255,255,0.92); }
+html.light .bg-gray-900\/60 { background-color: rgba(255,255,255,0.80); }
+html.light .bg-gray-800\/60 { background-color: rgba(241,245,249,0.90); }
+html.light .bg-gray-800\/50 { background-color: rgba(241,245,249,0.80); }
+html.light .bg-gray-800\/40 { background-color: rgba(241,245,249,0.70); }
+html.light .bg-gray-800\/30 { background-color: rgba(241,245,249,0.55); }
+html.light .bg-gray-700\/80 { background-color: rgba(226,232,240,0.90); }
+html.light .bg-gray-700\/60 { background-color: rgba(226,232,240,0.80); }
+
+/* ── Text — only override near-white tones that are invisible on light bg ── */
+html.light .text-white     { color: #0f172a; }
+html.light .text-gray-100  { color: #1e293b; }
+html.light .text-gray-200  { color: #334155; }
+html.light .text-gray-300  { color: #475569; }
+
+/* ── Borders ── */
+html.light .border-gray-800 { border-color: #e2e8f0; }
+html.light .border-gray-700 { border-color: #cbd5e1; }
+html.light .border-gray-600 { border-color: #94a3b8; }
+
+/* ── Scrollbar ── */
+html.light ::-webkit-scrollbar-track { background: #f1f5f9; }
+html.light ::-webkit-scrollbar-thumb { background: #cbd5e1; }
+html.light ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
+
+/* ── Streaming cursor animation */
+@keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0; } }
+.streaming-cursor::after {
+  content: '▌';
+  animation: blink 0.8s infinite;
+  @apply text-indigo-400 ml-0.5;
+}

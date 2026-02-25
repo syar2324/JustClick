@@ -1,0 +1,42 @@
+{
+  "name": "agent-os-backend",
+  "version": "1.0.0",
+  "description": "AgentOS - Multi-Agent AI Platform Backend",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "dev": "nodemon",
+    "start": "node src/index.js",
+    "kill-port": "powershell -Command \"Get-NetTCPConnection -LocalPort 3001 -EA SilentlyContinue | Select-Object -Expand OwningProcess | Sort-Object -Unique | Where-Object { $_ -gt 0 } | ForEach-Object { Stop-Process -Id $_ -Force -EA SilentlyContinue }; Write-Host 'Port 3001 cleared'\"",
+    "fresh": "npm run kill-port && npm run dev"
+  },
+  "dependencies": {
+    "@langchain/community": "^0.3.0",
+    "@langchain/core": "^0.3.0",
+    "@langchain/langgraph": "^0.2.0",
+    "@langchain/ollama": "^0.1.0",
+    "axios": "^1.7.0",
+    "cheerio": "^1.0.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.0",
+    "express": "^4.21.0",
+    "express-rate-limit": "^7.4.0",
+    "langchain": "^0.3.0",
+    "lru-cache": "^11.0.0",
+    "mammoth": "^1.8.0",
+    "morgan": "^1.10.0",
+    "multer": "^1.4.5-lts.1",
+    "nanoid": "^5.1.6",
+    "node-cron": "^3.0.3",
+    "pdf-parse": "^1.1.1",
+    "socket.io": "^4.8.0",
+    "sql.js": "^1.12.0",
+    "turndown": "^7.2.0",
+    "uuid": "^10.0.0",
+    "ws": "^8.18.0",
+    "zod": "^3.23.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.0"
+  }
+}
